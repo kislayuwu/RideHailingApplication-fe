@@ -1,0 +1,112 @@
+<div class="rider-container">
+
+    <!-- CREATE -->
+    <div *ngIf="state === 'CREATE'" class="card create-card">
+        <h2>🚕 Book a Ride</h2>
+        <p>Get a driver near you in seconds</p>
+
+        <button class="primary-btn" (click)="createRide()">
+            Request Ride
+        </button>
+    </div>
+
+    <!-- SEARCHING -->
+    <div *ngIf="state === 'SEARCHING'" class="card searching-card">
+        <div class="spinner"></div>
+        <h3>Searching for drivers…</h3>
+        <p>Please wait while we find the best match 🚗</p>
+    </div>
+
+    <!-- TRIP -->
+    <div *ngIf="state === 'TRIP'" class="card trip-card">
+        <h2>✅ Driver Assigned</h2>
+
+        <div class="trip-row">
+            <span>👤 Driver</span>
+            <span>{{ trip.driverName }}</span>
+        </div>
+
+        <div class="trip-row">
+            <span>📍 Pickup</span>
+            <span>{{ trip.pickupLat }}, {{ trip.pickupLng }}</span>
+        </div>
+
+        <div class="trip-row">
+            <span>🏁 Drop</span>
+            <span>{{ trip.destinationLat }}, {{ trip.destinationLng }}</span>
+        </div>
+
+        <div class="trip-row">
+            <span>🆔 Trip ID</span>
+            <span class="mono">{{ trip.id }}</span>
+        </div>
+
+        <div class="status">
+            🚦 Trip in progress
+        </div>
+    </div>
+
+    <!-- PAYMENT -->
+    <div *ngIf="state === 'PAYMENT'" class="card payment-card">
+        <h2>💳 Payment Required</h2>
+
+        <div class="trip-row">
+            <span>Trip ID</span>
+            <span class="mono">{{ trip.id }}</span>
+        </div>
+
+        <div class="trip-row">
+            <span>Amount</span>
+            <span>₹ {{ trip.fare }}</span>
+        </div>
+
+        <div class="trip-row">
+            <span>To</span>
+            <span>{{ trip.driverName }}</span>
+        </div>
+
+        <button class="primary-btn" (click)="pay()">
+            Pay Now
+        </button>
+    </div>
+
+    <!-- PAYMENT PROCESSING -->
+    <div *ngIf="state === 'PAYMENT_PROCESSING'" class="card searching-card">
+        <div class="spinner"></div>
+        <h3>Processing payment…</h3>
+        <p>Please wait</p>
+    </div>
+
+    <!-- PAYMENT SUCCESS -->
+    <div *ngIf="state === 'PAYMENT_SUCCESS'" class="card success-card">
+        <h2>✅ Payment Successful</h2>
+
+        <p>PSP Reference</p>
+        <p class="mono">{{ pspReference }}</p>
+
+        <button class="primary-btn" (click)="state = 'CREATE'">
+            Book Another Ride
+        </button>
+    </div>
+
+    <!-- PAYMENT FAILED -->
+    <div *ngIf="state === 'PAYMENT_FAILED'" class="card error-card">
+        <h2>❌ Payment Failed</h2>
+
+        <p>Please try again</p>
+
+        <button class="primary-btn" (click)="pay()">
+            Retry Payment
+        </button>
+
+        <button class="secondary-btn" (click)="state = 'CREATE'">
+            Cancel
+        </button>
+    </div>
+
+</div>
+
+<!-- TOAST -->
+<div *ngIf="toast" class="toast" [class.success]="toast.type === 'success'" [class.error]="toast.type === 'error'">
+    {{ toast.message }}
+</div>

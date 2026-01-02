@@ -1,0 +1,12 @@
+<div class="container">
+    <h2>{{ isRegister ? 'Register' : 'Login' }}</h2>
+
+    <input placeholder="Email" [(ngModel)]="email" />
+    <input placeholder="Password" type="password" [(ngModel)]="password" />
+
+    <button (click)="submit()">Submit</button>
+
+    <a (click)="isRegister = !isRegister">
+        {{ isRegister ? 'Already have account?' : 'New user?' }}
+    </a>
+</div>

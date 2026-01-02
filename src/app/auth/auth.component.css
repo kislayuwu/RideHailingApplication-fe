@@ -1,0 +1,7 @@
+.container {
+  width: 300px;
+  margin: 120px auto;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}

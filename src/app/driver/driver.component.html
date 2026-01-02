@@ -1,0 +1,56 @@
+<div class="driver-container">
+
+    <!-- DRIVER OFFER -->
+    <div *ngIf="offer" class="card offer-card slide-in">
+        <h2>🚕 New Ride Request</h2>
+
+        <div class="info">
+            <p><span>Rider</span>{{ offer.riderName }}</p>
+            <p><span>City</span>{{ offer.city }}</p>
+        </div>
+
+        <div class="location">
+            <p><strong>Pickup</strong></p>
+            <p>{{ offer.pickupLat }}, {{ offer.pickupLng }}</p>
+
+            <p><strong>Drop</strong></p>
+            <p>{{ offer.destinationLat }}, {{ offer.destinationLng }}</p>
+        </div>
+
+        <div class="actions">
+            <button class="accept" (click)="acceptRide()">Accept</button>
+            <button class="reject" (click)="rejectRide()">Reject</button>
+        </div>
+
+        <p class="hint">⏳ Auto-expires in a few seconds</p>
+    </div>
+
+    <!-- ACTIVE TRIP -->
+    <div *ngIf="trip" class="card trip-card fade-in">
+        <h2>🚦 Active Trip</h2>
+
+        <p><span>Trip ID</span>{{ trip.id }}</p>
+        <p><span>Rider</span>{{ trip.riderName }}</p>
+
+        <button *ngIf="trip.status === 'STARTED'" class="end-trip" (click)="endTrip()">
+            🏁 End Trip
+        </button>
+
+        <p *ngIf="trip.status === 'ENDED'" class="ended">
+            Awaiting payment of ₹ {{ trip.fare }} from rider {{ trip.riderName }}
+        </p>
+    </div>
+
+    <!-- IDLE -->
+    <div *ngIf="!offer && !trip" class="idle-state">
+        <div class="pulse-circle"></div>
+        <h3>Waiting for ride requests…</h3>
+        <p>You’re online and visible to riders</p>
+    </div>
+
+</div>
+
+<!-- PAYMENT TOAST -->
+<div *ngIf="toastMessage" class="toast success">
+    💰 {{ toastMessage }}
+</div>
